@@ -1,7 +1,6 @@
 package Timons;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Random;
 import javax.swing.JOptionPane;
 
@@ -9,8 +8,93 @@ public class Pokedatnis {
     private static ArrayList<Pokemons> pokemoni = new ArrayList<>();
     private static Random gadijums = new Random();
 
-    
+    public static void main(String[] args) {
+        boolean darbojas = true;
+        while (darbojas) {
+            String[] izveles = {"Izveidot Pokemonu", "Apskatīt Pokemonus", "Pokemonu darbības", "Sākt cīņu", "Rīkot Pokemonu turnīru", "Iziet"};
+            int izvelesIndekss = JOptionPane.showOptionDialog(null, "Laipni lūgti Pokemonu pasaulē!", "Pokemonu pokedatnis", JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, izveles, izveles[0]);
+            String izvele = izvelesIndekss == -1 ? "Iziet" : izveles[izvelesIndekss];
 
+            switch (izvele) {
+                case "Izveidot Pokemonu": {
+                    String[] veidi = {"Elektriskais Pokemons", "Ūdens Pokemons"};
+                    int veids = JOptionPane.showOptionDialog(null, "Izvēlies Pokemona tipu:", "Jauns Pokemons", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, veidi, veidi[0]);
+                    if (veids == -1) {
+                        break;
+                    }
+                    String vards = ievaditTekstu("Ievadi Pokemona vārdu:");
+                    if (vards == null) {
+                        break;
+                    }
+                    String treneris = ievaditTekstu("Ievadi trenera vārdu:");
+                    if (treneris == null) {
+                        break;
+                    }
+                    Integer limenis = ievaditSkaitli("Ievadi Pokemona līmeni (1-50):", 1, 50);
+                    if (limenis == null) {
+                        break;
+                    }
+                    if (veids == 0) {
+                        pokemoni.add(new ElektriskaisP(vards, treneris, limenis));
+                    } else {
+                        pokemoni.add(new UdensP(vards, treneris, limenis));
+                    }
+                    JOptionPane.showMessageDialog(null, "Pokemons veiksmīgi izveidots!");
+                    break;
+                }
+
+                case "Apskatīt Pokemonus": {
+                    if (pokemoni.isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Nav izveidots neviens Pokemons!");
+                        break;
+                    }
+                    for (int i = 0; i < pokemoni.size(); i++) {
+                        Pokemons p = pokemoni.get(i);
+                        String tips;
+                        if (p instanceof ElektriskaisP) {
+                            tips = "Elektriskais";
+                        } else {
+                            tips = "Ūdens";
+                        }
+                        JOptionPane.showMessageDialog(null, "Tips: " + tips + "\n" + p.dabutInformaciju());
+                    }
+                    break;
+                }
+
+                case "Pokemonu darbības": {
+                    Pokemons p = izveletiesPokemonu("Izvēlies Pokemonu, ar kuru vēlies darboties:");
+                    if (p == null) {
+                        break;
+                    }
+                    String[] darbibas = {"Apskatīt informāciju", "Izrunāt vārdu", "Stiprināt", "Attīstīt", "Īpašā spēja"};
+                    int darbibasIndekss = JOptionPane.showOptionDialog(null, "Ko vēlies darīt ar " + p.dabutVardu() + "?", "Pokemonu darbības", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
+                    String darbiba = darbibasIndekss == -1 ? "" : darbibas[darbibasIndekss];
+
+                    switch (darbiba) {
+                        case "Apskatīt informāciju":
+                            JOptionPane.showMessageDialog(null, p.dabutInformaciju());
+                            break;
+                        case "Izrunāt vārdu":
+                            JOptionPane.showMessageDialog(null, p.izrunatVardu());
+                            break;
+                        case "Stiprināt":
+                            p.stiprinat();
+                            JOptionPane.showMessageDialog(null, "Pokemons atjaunoja dzīvības!");
+                            break;
+                        case "Attīstīt":
+                            p.attistit();
+                            JOptionPane.showMessageDialog(null, "Pokemons tika attīstīts!");
+                            break;
+                        case "Īpašā spēja":
+                            if (p instanceof ElektriskaisP) {
+                                JOptionPane.showMessageDialog(null, "Elektriskā Pokemona īpašā spēja:\nZibens uzbrukums.\nTo var izmantot cīņas laikā.");
+                            } else {
+                                JOptionPane.showMessageDialog(null, "Ūdens Pokemona īpašās spējas:\nŪdens vilnis un peldēšana.\nTās var izmantot cīņas laikā.");
+                            }
+                            break;
+                    }
+                    break;
+                }
     public static String ievaditTekstu(String jautajums) {
         while (true) {
             String ievade = JOptionPane.showInputDialog(null, jautajums);
