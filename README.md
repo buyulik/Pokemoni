@@ -9,8 +9,8 @@
 
 ## Projekta iespējas
 
-- Izveidot elektriskā un ūdens tipa Pokémonus.
-- Apskatīt izveidoto Pokémonu informāciju.
-- Izmantot Pokémonu spējas un darbības.
-- Cīnīties ar citiem Pokémoniem.
-- Piedalīties Pokémonu turnīrā.
+- Izveidot elektriskā un ūdens tipa Pokemonus.
+- Apskatīt izveidoto Pokemonu informāciju.
+- Izmantot Pokemonu spējas un darbības.
+- Cīnīties ar citiem Pokemoniem.
+- Piedalīties Pokemonu turnīrā.
