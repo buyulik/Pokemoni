@@ -5,7 +5,7 @@
 
 ## Par projektu
 
-Šis ir Java programmēšanas projekts par Pokémoniem. Projektā tiek izmantota objektorientētā programmēšana un JOptionPane lietotāja saskarnes izveidei.
+Šis ir Java programmēšanas projekts par Pokemoniem. Projektā tiek izmantota objektorientētā programmēšana un JOptionPane lietotāja saskarnes izveidei.
 
 ## Projekta iespējas
 
