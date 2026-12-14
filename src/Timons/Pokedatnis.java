@@ -95,6 +95,103 @@ public class Pokedatnis {
                     }
                     break;
                 }
+
+                case "Sākt cīņu": {
+                    if (pokemoni.isEmpty()) {
+                        JOptionPane.showMessageDialog(null, "Nav pieejamu Pokemonu!");
+                        break;
+                    }
+                    String[] pirmaIzvele = new String[pokemoni.size()];
+                    for (int i = 0; i < pokemoni.size(); i++) {
+                        Pokemons pokemon = pokemoni.get(i);
+                        pirmaIzvele[i] = (i + 1) + ". " + pokemon.dabutVardu() + " (Līmenis " + pokemon.dabutLimeni() + ")";
+                    }
+                    String pirmaIzveleta = (String) JOptionPane.showInputDialog(null, "Izvēlies pirmo Pokemonu:", "Pokemona izvēle", JOptionPane.QUESTION_MESSAGE, null, pirmaIzvele, pirmaIzvele[0]);
+                    if (pirmaIzveleta == null) {
+                        break;
+                    }
+                    Pokemons pirmais = null;
+                    for (int i = 0; i < pirmaIzvele.length; i++) {
+                        if (pirmaIzveleta.equals(pirmaIzvele[i])) {
+                            pirmais = pokemoni.get(i);
+                        }
+                    }
+                    String[] otraIzvele = new String[pokemoni.size()];
+                    for (int i = 0; i < pokemoni.size(); i++) {
+                        Pokemons pokemon = pokemoni.get(i);
+                        otraIzvele[i] = (i + 1) + ". " + pokemon.dabutVardu() + " (Līmenis " + pokemon.dabutLimeni() + ")";
+                    }
+                    String otraIzveleta = (String) JOptionPane.showInputDialog(null, "Izvēlies otro Pokemonu:", "Pokemona izvēle", JOptionPane.QUESTION_MESSAGE, null, otraIzvele, otraIzvele[0]);
+                    if (otraIzveleta == null) {
+                        break;
+                    }
+                    Pokemons otrais = null;
+                    for (int i = 0; i < otraIzvele.length; i++) {
+                        if (otraIzveleta.equals(otraIzvele[i])) {
+                            otrais = pokemoni.get(i);
+                        }
+                    }
+                    if (pirmais == otrais) {
+                        JOptionPane.showMessageDialog(null, "Nevar cīnīties pašam ar sevi!");
+                        break;
+                    }
+                    Pokemons uzvaretajs = cinities(pirmais, otrais, false);
+                    if (uzvaretajs != null) {
+                        JOptionPane.showMessageDialog(null, "Cīņas uzvarētājs: " + uzvaretajs.dabutVardu());
+                    }
+                    break;
+                }
+
+                case "Rīkot Pokemonu turnīru": {
+                    if (pokemoni.size() < 2) {
+                        JOptionPane.showMessageDialog(null, "Turnīram nepieciešami vismaz 2 Pokemoni!");
+                        break;
+                    }
+                    ArrayList<Pokemons> dalibnieki = new ArrayList<>(pokemoni);
+                    for (int i = 0; i < dalibnieki.size(); i++) {
+                        int nejaušs = gadijums.nextInt(dalibnieki.size());
+                        Pokemons pagaidu = dalibnieki.get(i);
+                        dalibnieki.set(i, dalibnieki.get(nejaušs));
+                        dalibnieki.set(nejaušs, pagaidu);
+                    }
+                    int karta = 1;
+                    JOptionPane.showMessageDialog(null, "Pokemonu turnīrs sākas!\nDalībnieku skaits: " + dalibnieki.size());
+                    while (dalibnieki.size() > 1) {
+                        ArrayList<Pokemons> nakamaKarta = new ArrayList<>();
+                        StringBuilder kartasRezultats = new StringBuilder();
+                        kartasRezultats.append("Turnīra ").append(karta).append(". kārta\n\n");
+                        int i = 0;
+                        while (i + 1 < dalibnieki.size()) {
+                            Pokemons pirmaisTurnira = dalibnieki.get(i);
+                            Pokemons otraisTurnira = dalibnieki.get(i + 1);
+                            kartasRezultats.append(pirmaisTurnira.dabutVardu()).append(" pret ").append(otraisTurnira.dabutVardu()).append("\n");
+                            Pokemons uzvaretajsTurnira = cinities(pirmaisTurnira, otraisTurnira, true);
+                            nakamaKarta.add(uzvaretajsTurnira);
+                            kartasRezultats.append("Uzvarētājs: ").append(uzvaretajsTurnira.dabutVardu()).append("\n\n");
+                            i += 2;
+                        }
+                        if (i < dalibnieki.size()) {
+                            Pokemons brivais = dalibnieki.get(i);
+                            nakamaKarta.add(brivais);
+                            kartasRezultats.append(brivais.dabutVardu()).append(" tiek nākamajā kārtā bez cīņas.\n");
+                        }
+                        JOptionPane.showMessageDialog(null, kartasRezultats.toString(), "Turnīra rezultāti", JOptionPane.INFORMATION_MESSAGE);
+                        dalibnieki = nakamaKarta;
+                        karta++;
+                    }
+                    Pokemons turniraUzvaretajs = dalibnieki.get(0);
+                    JOptionPane.showMessageDialog(null, "===== TURNĪRS BEIDZIES =====\n\nTURNĪRA UZVARĒTĀJS:\n" + turniraUzvaretajs.dabutVardu() + "\nTreneris: " + turniraUzvaretajs.dabutTreneri() + "\nLīmenis: " + turniraUzvaretajs.dabutLimeni(), "Turnīra uzvarētājs", JOptionPane.INFORMATION_MESSAGE);
+                    break;
+                }
+
+                case "Iziet":
+                    darbojas = false;
+                    break;
+            }
+        }
+        JOptionPane.showMessageDialog(null, "Paldies par spēlēšanu!");
+    }
+
     public static String ievaditTekstu(String jautajums) {
         while (true) {
             String ievade = JOptionPane.showInputDialog(null, jautajums);
